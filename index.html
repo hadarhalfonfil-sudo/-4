@@ -1,0 +1,978 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>דף קשר - מערכת עדכוני גן</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #E8F5F7 0%, #FFF8E7 100%);
+            padding: 20px;
+            line-height: 1.6;
+            position: relative;
+            overflow-x: hidden;
+        }
+        
+        /* Floral decorative elements */
+        body::before {
+            content: '';
+            position: fixed;
+            top: -50px;
+            right: -50px;
+            width: 300px;
+            height: 300px;
+            background: radial-gradient(circle, rgba(168, 220, 209, 0.3) 0%, transparent 70%);
+            border-radius: 50%;
+            z-index: 0;
+            pointer-events: none;
+        }
+        
+        body::after {
+            content: '';
+            position: fixed;
+            bottom: -100px;
+            left: -100px;
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, rgba(129, 198, 232, 0.2) 0%, transparent 70%);
+            border-radius: 50%;
+            z-index: 0;
+            pointer-events: none;
+        }
+        
+        /* Decorative flowers */
+        .flower-decoration {
+            position: fixed;
+            font-size: 2em;
+            opacity: 0.4;
+            z-index: 0;
+            pointer-events: none;
+            animation: float 6s ease-in-out infinite;
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(5deg); }
+        }
+        
+        .flower-1 { top: 10%; right: 15%; animation-delay: 0s; }
+        .flower-2 { top: 30%; left: 10%; animation-delay: 2s; }
+        .flower-3 { bottom: 20%; right: 20%; animation-delay: 4s; }
+        .flower-4 { top: 60%; left: 5%; animation-delay: 1s; }
+        .flower-5 { top: 80%; right: 8%; animation-delay: 3s; }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+            overflow: hidden;
+            position: relative;
+            z-index: 1;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #81C6E8 0%, #A8DCD1 100%);
+            padding: 30px;
+            text-align: center;
+            color: white;
+        }
+
+        .header h1 {
+            font-size: 2em;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .form-section {
+            padding: 40px;
+        }
+
+        .field-group {
+            margin-bottom: 30px;
+            padding: 20px;
+            background: #F9FCFD;
+            border-radius: 12px;
+            border: 2px solid #E0F2F7;
+            transition: all 0.3s ease;
+        }
+
+        .field-group:hover {
+            border-color: #81C6E8;
+            box-shadow: 0 4px 12px rgba(129, 198, 232, 0.1);
+        }
+
+        .field-group label {
+            display: block;
+            font-weight: 600;
+            color: #2C5F7C;
+            margin-bottom: 10px;
+            font-size: 1.1em;
+        }
+
+        .field-group label::before {
+            content: "✦ ";
+            color: #81C6E8;
+            margin-left: 5px;
+        }
+
+        input[type="text"],
+        input[type="date"],
+        textarea,
+        input[type="url"] {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #D0E8F2;
+            border-radius: 8px;
+            font-size: 16px;
+            font-family: inherit;
+            transition: all 0.3s ease;
+            background: white;
+        }
+
+        input:focus,
+        textarea:focus {
+            outline: none;
+            border-color: #81C6E8;
+            box-shadow: 0 0 0 3px rgba(129, 198, 232, 0.1);
+        }
+
+        textarea {
+            min-height: 100px;
+            resize: vertical;
+        }
+
+        input[type="file"] {
+            padding: 10px;
+            border: 2px dashed #81C6E8;
+            border-radius: 8px;
+            background: #F0F8FB;
+            cursor: pointer;
+            width: 100%;
+        }
+
+        input[type="file"]:hover {
+            background: #E5F4F9;
+        }
+
+        .hint {
+            font-size: 0.9em;
+            color: #5A9BB5;
+            margin-top: 5px;
+            font-style: italic;
+        }
+
+        .youtube-links {
+            margin-top: 10px;
+        }
+
+        .youtube-link-input {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 10px;
+            align-items: center;
+        }
+
+        .youtube-link-input input {
+            flex: 1;
+        }
+
+        .btn-add-link {
+            padding: 8px 15px;
+            background: #A8DCD1;
+            border: none;
+            border-radius: 6px;
+            color: white;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .btn-add-link:hover {
+            background: #8FC9BC;
+            transform: translateY(-2px);
+        }
+
+        .btn-remove {
+            padding: 8px 12px;
+            background: #F4A5A5;
+            border: none;
+            border-radius: 6px;
+            color: white;
+            cursor: pointer;
+            font-weight: 600;
+        }
+
+        .btn-remove:hover {
+            background: #E88989;
+        }
+
+        .image-preview {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 10px;
+        }
+
+        .image-preview img {
+            width: 100px;
+            height: 100px;
+            object-fit: cover;
+            border-radius: 8px;
+            border: 2px solid #D0E8F2;
+        }
+
+        .btn-generate {
+            width: 100%;
+            padding: 18px;
+            background: linear-gradient(135deg, #81C6E8 0%, #A8DCD1 100%);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-size: 1.3em;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(129, 198, 232, 0.3);
+            -webkit-tap-highlight-color: transparent;
+            touch-action: manipulation;
+        }
+
+        .btn-generate:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(129, 198, 232, 0.4);
+        }
+
+        .btn-generate:active {
+            transform: translateY(-1px);
+            background: linear-gradient(135deg, #6AB3D6 0%, #92C9B8 100%);
+        }
+
+        /* Document Preview Styles */
+        .document-preview {
+            max-width: 900px;
+            margin: 30px auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.15);
+            overflow: hidden;
+            position: relative;
+            z-index: 1;
+            direction: rtl;
+            text-align: right;
+        }
+
+        .doc-header {
+            background: linear-gradient(135deg, #81C6E8 0%, #A8DCD1 100%);
+            padding: 40px;
+            text-align: center;
+            color: white;
+        }
+
+        .doc-title {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .doc-date {
+            font-size: 1.2em;
+            opacity: 0.95;
+        }
+
+        .doc-content {
+            padding: 40px;
+        }
+
+        .doc-section {
+            margin-bottom: 35px;
+            padding: 25px;
+            background: #F9FCFD;
+            border-radius: 15px;
+            border-right: 5px solid #81C6E8;
+        }
+        
+        /* Different pastel colors for each section */
+        .doc-section:nth-child(1) {
+            background: #E3F2FD;
+            border-right-color: #64B5F6;
+        }
+        
+        .doc-section:nth-child(2) {
+            background: #E8F5E9;
+            border-right-color: #81C784;
+        }
+        
+        .doc-section:nth-child(3) {
+            background: #FCE4EC;
+            border-right-color: #F48FB1;
+        }
+        
+        .doc-section:nth-child(4) {
+            background: #F3E5F5;
+            border-right-color: #BA68C8;
+        }
+        
+        .doc-section:nth-child(5) {
+            background: #FFF3E0;
+            border-right-color: #FFB74D;
+        }
+        
+        .doc-section:nth-child(6) {
+            background: #E0F2F1;
+            border-right-color: #4DB6AC;
+        }
+        
+        .doc-section:nth-child(7) {
+            background: #F1F8E9;
+            border-right-color: #AED581;
+        }
+        
+        .doc-section:nth-child(8) {
+            background: #FFF9C4;
+            border-right-color: #FDD835;
+        }
+
+        .doc-section-title {
+            font-size: 1.5em;
+            color: #2C5F7C;
+            margin-bottom: 15px;
+            font-weight: 700;
+            word-spacing: 0.2em;
+            letter-spacing: 0.02em;
+        }
+
+        .doc-section-title::before {
+            content: "🌟 ";
+            margin-left: 8px;
+        }
+
+        .doc-section-content {
+            font-size: 1.1em;
+            color: #3A4B5C;
+            line-height: 1.8;
+            white-space: pre-wrap;
+        }
+
+        .doc-gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .doc-gallery img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease;
+        }
+
+        .doc-gallery img:hover {
+            transform: scale(1.05);
+        }
+
+        .youtube-links-display {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin-top: 15px;
+        }
+
+        .youtube-link-item {
+            display: inline-flex;
+            align-items: center;
+            padding: 12px 20px;
+            background: #FFE5E5;
+            border-radius: 25px;
+            text-decoration: none;
+            color: #D64545;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            box-shadow: 0 2px 8px rgba(214, 69, 69, 0.2);
+        }
+
+        .youtube-link-item:hover {
+            background: #FFD0D0;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(214, 69, 69, 0.3);
+        }
+
+        .youtube-link-item::before {
+            content: "🎵 ";
+            font-size: 1.3em;
+            margin-left: 8px;
+        }
+
+        .download-buttons {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            padding: 30px;
+            background: #F0F8FB;
+        }
+
+        .btn-download {
+            padding: 15px 30px;
+            border: none;
+            border-radius: 10px;
+            font-size: 1.1em;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            color: white;
+        }
+
+        .btn-download.pdf {
+            background: linear-gradient(135deg, #FF6B6B 0%, #FF8E8E 100%);
+        }
+
+        .btn-download.doc {
+            background: linear-gradient(135deg, #4E8DF5 0%, #6BA3FF 100%);
+        }
+
+        .btn-download:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(0,0,0,0.2);
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        @media print {
+            body {
+                background: white;
+                padding: 0;
+            }
+            
+            /* Hide decorative elements when printing */
+            .flower-decoration,
+            body::before,
+            body::after {
+                display: none !important;
+            }
+            
+            /* Hide the form section completely */
+            .container {
+                display: none !important;
+            }
+            
+            /* Show only the document preview */
+            .document-preview {
+                display: block !important;
+                max-width: 100%;
+                margin: 0;
+                box-shadow: none;
+                page-break-after: avoid;
+                page-break-inside: avoid;
+            }
+            
+            /* Hide download buttons only when actually printing */
+            .download-buttons {
+                display: none !important;
+            }
+            
+            /* Optimize document for print - keep on one page */
+            .doc-header {
+                page-break-after: avoid;
+                page-break-inside: avoid;
+                padding: 20px !important;
+            }
+            
+            .doc-content {
+                page-break-inside: avoid;
+                padding: 15px !important;
+            }
+            
+            .doc-section {
+                page-break-inside: avoid;
+                page-break-before: avoid;
+                page-break-after: avoid;
+                margin-bottom: 15px !important;
+                padding: 12px !important;
+            }
+            
+            .doc-section-title {
+                font-size: 1.1em !important;
+                margin-bottom: 8px !important;
+            }
+            
+            .doc-section-content {
+                font-size: 0.9em !important;
+                line-height: 1.4 !important;
+            }
+            
+            /* Make gallery more compact */
+            .doc-gallery {
+                grid-template-columns: repeat(auto-fill, minmax(100px, 1fr)) !important;
+                gap: 8px !important;
+            }
+            
+            .doc-gallery img {
+                max-width: 100%;
+                height: 80px !important;
+                page-break-inside: avoid;
+            }
+            
+            /* Compact YouTube links */
+            .youtube-links-display {
+                gap: 6px !important;
+            }
+            
+            .youtube-link-item {
+                padding: 6px 12px !important;
+                font-size: 0.85em !important;
+            }
+            
+            /* Scale down the entire document if needed */
+            @page {
+                size: A4;
+                margin: 10mm;
+                /* Remove headers and footers */
+                @top-left { content: none; }
+                @top-center { content: none; }
+                @top-right { content: none; }
+                @bottom-left { content: none; }
+                @bottom-center { content: none; }
+                @bottom-right { content: none; }
+            }
+            
+            .document-preview {
+                transform: scale(0.95);
+                transform-origin: top right;
+            }
+        }
+
+        @media screen {
+            /* Ensure download buttons are always visible on screen */
+            .download-buttons {
+                display: flex !important;
+            }
+        }
+
+        @media (max-width: 768px) {
+            body {
+                padding: 0;
+            }
+            
+            .container {
+                border-radius: 0;
+            }
+            
+            .header {
+                padding: 20px;
+            }
+            
+            .header h1 {
+                font-size: 1.5em;
+            }
+            
+            .form-section {
+                padding: 15px;
+            }
+            
+            .field-group {
+                padding: 15px;
+                margin-bottom: 20px;
+            }
+            
+            .field-group label {
+                font-size: 1em;
+            }
+            
+            input[type="text"],
+            input[type="date"],
+            textarea,
+            input[type="url"] {
+                font-size: 16px;
+            }
+            
+            .youtube-link-input {
+                flex-direction: column;
+            }
+            
+            .btn-generate {
+                font-size: 1.1em;
+                padding: 15px;
+            }
+
+            .document-preview {
+                margin: 15px 0;
+                border-radius: 0;
+            }
+            
+            .doc-content {
+                padding: 20px 15px;
+            }
+
+            .doc-header {
+                padding: 20px 15px;
+            }
+
+            .doc-title {
+                font-size: 1.5em;
+            }
+            
+            .doc-date {
+                font-size: 1em;
+            }
+            
+            .doc-section {
+                padding: 15px;
+                margin-bottom: 20px;
+            }
+            
+            .doc-section-title {
+                font-size: 1.2em;
+            }
+            
+            .doc-section-content {
+                font-size: 1em;
+            }
+
+            .doc-gallery {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 10px;
+            }
+            
+            .doc-gallery img {
+                height: 150px;
+            }
+            
+            .youtube-link-item {
+                font-size: 0.95em;
+                padding: 10px 15px;
+            }
+            
+            .download-buttons {
+                flex-direction: column;
+                padding: 20px 15px;
+            }
+            
+            .btn-download {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Decorative Flowers -->
+    <div class="flower-decoration flower-1">🌸</div>
+    <div class="flower-decoration flower-2">🌼</div>
+    <div class="flower-decoration flower-3">🌺</div>
+    <div class="flower-decoration flower-4">🌻</div>
+    <div class="flower-decoration flower-5">🌷</div>
+    
+    <div class="container">
+        <div class="header">
+            <h1>🌈 דף קשר</h1>
+        </div>
+
+        <div class="form-section">
+            <div>
+                <!-- שם הגן ותאריך -->
+                <div class="field-group">
+                    <label for="gardenName">שם הגן</label>
+                    <input type="text" id="gardenName" placeholder="לדוגמה: גן הפרפרים">
+                    <p class="hint">השם יופיע בראש המסמך</p>
+                </div>
+
+                <div class="field-group">
+                    <label for="updateDate">תאריך העדכון</label>
+                    <input type="date" id="updateDate">
+                </div>
+
+                <!-- הנושא הנלמד -->
+                <div class="field-group">
+                    <label for="topic">הנושא הנלמד</label>
+                    <textarea id="topic" placeholder="לדוגמה: השבוע למדנו על עונת הסתיו - הצבעים המשתנים בטבע, הרוח והעלים הנושרים..."></textarea>
+                    <p class="hint">תארו את הנושא בצורה מרתקת ומעניינת</p>
+                </div>
+
+                <!-- קישורים ליוטיוב -->
+                <div class="field-group">
+                    <label>קישורים לשירים</label>
+                    <div class="youtube-links" id="youtubeLinks">
+                        <div class="youtube-link-input">
+                            <input type="text" placeholder="שם השיר" class="song-name">
+                            <input type="url" placeholder="https://youtube.com/..." class="song-url">
+                        </div>
+                    </div>
+                    <button type="button" class="btn-add-link" id="addLinkBtn">➕ הוסף קישור נוסף</button>
+                    <p class="hint">הוסיפו קישורים לשירים שהילדים אוהבים</p>
+                </div>
+
+                <!-- טיפים לעבודה בבית -->
+                <div class="field-group">
+                    <label for="homeTips">טיפים והמלצות לעבודה בבית</label>
+                    <textarea id="homeTips" placeholder="לדוגמה: מומלץ לצאת לאסוף עלים צבעוניים יחד, לספור אותם, ולמיין לפי צבעים. אפשר גם ליצור ספר עלים משפחתי!"></textarea>
+                    <p class="hint">רעיונות לחיבור הבית והגן</p>
+                </div>
+
+                <!-- הודעות כלליות -->
+                <div class="field-group">
+                    <label for="announcements">הודעות</label>
+                    <textarea id="announcements" placeholder="לדוגמה: ביום חמישי נצא לטיול בפארק - נא להביא כובע, מים ואוכל קל"></textarea>
+                    <p class="hint">הודעות חשובות להורים</p>
+                </div>
+
+                <!-- תמונות -->
+                <div class="field-group">
+                    <label for="photos">תמונות מחיי הגן</label>
+                    <input type="file" id="photos" accept="image/*" multiple>
+                    <p class="hint">ניתן להוסיף תמונות בהדרגה - לחצו שוב להוספת תמונות נוספות. לחצו על ✕ למחיקת תמונה</p>
+                    <div id="photosPreview" class="image-preview"></div>
+                </div>
+
+                <button type="button" class="btn-generate" id="generateBtn">
+                    ✨ צרו מסמך מעוצב ✨
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Document Preview -->
+    <div id="documentPreview" class="hidden"></div>
+
+    <script>
+        // Global variables
+        let photosDataUrls = [];
+        let youtubeLinksCount = 1;
+
+        // Set today's date
+        document.getElementById('updateDate').valueAsDate = new Date();
+
+        // Handle photos preview - append new photos instead of replacing
+        document.getElementById('photos').addEventListener('change', function(e) {
+            const files = Array.from(e.target.files);
+            const preview = document.getElementById('photosPreview');
+            
+            files.forEach(file => {
+                const reader = new FileReader();
+                reader.onload = function(event) {
+                    photosDataUrls.push(event.target.result);
+                    const imgContainer = document.createElement('div');
+                    imgContainer.style.position = 'relative';
+                    imgContainer.style.display = 'inline-block';
+                    
+                    const img = document.createElement('img');
+                    img.src = event.target.result;
+                    
+                    const removeBtn = document.createElement('button');
+                    removeBtn.innerHTML = '✕';
+                    removeBtn.style.position = 'absolute';
+                    removeBtn.style.top = '5px';
+                    removeBtn.style.left = '5px';
+                    removeBtn.style.background = '#F4A5A5';
+                    removeBtn.style.color = 'white';
+                    removeBtn.style.border = 'none';
+                    removeBtn.style.borderRadius = '50%';
+                    removeBtn.style.width = '25px';
+                    removeBtn.style.height = '25px';
+                    removeBtn.style.cursor = 'pointer';
+                    removeBtn.style.fontSize = '14px';
+                    removeBtn.style.fontWeight = 'bold';
+                    
+                    removeBtn.onclick = function(evt) {
+                        evt.preventDefault();
+                        evt.stopPropagation();
+                        const index = photosDataUrls.indexOf(event.target.result);
+                        if (index > -1) {
+                            photosDataUrls.splice(index, 1);
+                        }
+                        imgContainer.remove();
+                        return false;
+                    };
+                    
+                    imgContainer.appendChild(img);
+                    imgContainer.appendChild(removeBtn);
+                    preview.appendChild(imgContainer);
+                };
+                reader.readAsDataURL(file);
+            });
+            
+            // Clear the input so the same file can be selected again
+            e.target.value = '';
+        });
+
+        // Add YouTube link
+        document.getElementById('addLinkBtn').addEventListener('click', function(e) {
+            e.preventDefault();
+            e.stopPropagation();
+            youtubeLinksCount++;
+            const container = document.getElementById('youtubeLinks');
+            const newLink = document.createElement('div');
+            newLink.className = 'youtube-link-input';
+            newLink.innerHTML = `
+                <input type="text" placeholder="שם השיר" class="song-name">
+                <input type="url" placeholder="https://youtube.com/..." class="song-url">
+                <button type="button" class="btn-remove">✕</button>
+            `;
+            
+            // Add remove functionality
+            const removeBtn = newLink.querySelector('.btn-remove');
+            removeBtn.addEventListener('click', function(evt) {
+                evt.preventDefault();
+                evt.stopPropagation();
+                newLink.remove();
+                return false;
+            });
+            
+            container.appendChild(newLink);
+            return false;
+        });
+
+        // Generate Document - MOBILE SAFE VERSION
+        function generateDocument() {
+            console.log('=== Generating document ===');
+            
+            const gardenName = document.getElementById('gardenName').value || 'גן הילדים שלנו';
+            const updateDate = document.getElementById('updateDate').value;
+            const topic = document.getElementById('topic').value;
+            const announcements = document.getElementById('announcements').value;
+            const homeTips = document.getElementById('homeTips').value;
+
+            // Get YouTube links
+            const youtubeInputs = document.querySelectorAll('.youtube-link-input');
+            const youtubeLinks = [];
+            youtubeInputs.forEach(input => {
+                const name = input.querySelector('.song-name').value;
+                const url = input.querySelector('.song-url').value;
+                if (name && url) {
+                    youtubeLinks.push({ name, url });
+                }
+            });
+
+            // Format date
+            let formattedDate = '';
+            if (updateDate) {
+                const dateObj = new Date(updateDate);
+                formattedDate = dateObj.toLocaleDateString('he-IL', { 
+                    year: 'numeric', 
+                    month: 'long', 
+                    day: 'numeric' 
+                });
+            }
+
+            // Build document HTML
+            let documentHTML = `
+                <div class="document-preview" id="printableDocument">
+                    <div class="doc-header">
+                        <h1 class="doc-title">${gardenName}</h1>
+                        ${formattedDate ? `<p class="doc-date">📅 ${formattedDate}</p>` : ''}
+                    </div>
+                    <div class="doc-content">
+            `;
+
+            // Add sections only if they have content
+            if (topic) {
+                documentHTML += `
+                    <div class="doc-section">
+                        <h2 class="doc-section-title">הנושא הנלמד</h2>
+                        <div class="doc-section-content">${topic}</div>
+                    </div>
+                `;
+            }
+
+            if (youtubeLinks.length > 0) {
+                documentHTML += `
+                    <div class="doc-section">
+                        <h2 class="doc-section-title">קישורים לשירים</h2>
+                        <div class="youtube-links-display">
+                `;
+                youtubeLinks.forEach(link => {
+                    documentHTML += `
+                        <a href="${link.url}" target="_blank" class="youtube-link-item">
+                            ${link.name}
+                        </a>
+                    `;
+                });
+                documentHTML += `
+                        </div>
+                    </div>
+                `;
+            }
+
+            if (homeTips) {
+                documentHTML += `
+                    <div class="doc-section">
+                        <h2 class="doc-section-title">רעיונות לבית</h2>
+                        <div class="doc-section-content">${homeTips}</div>
+                    </div>
+                `;
+            }
+
+            if (announcements) {
+                documentHTML += `
+                    <div class="doc-section">
+                        <h2 class="doc-section-title">הודעות</h2>
+                        <div class="doc-section-content">${announcements}</div>
+                    </div>
+                `;
+            }
+
+            if (photosDataUrls.length > 0) {
+                documentHTML += `
+                    <div class="doc-section">
+                        <h2 class="doc-section-title">תמונות מחיי הגן</h2>
+                        <div class="doc-gallery">
+                `;
+                photosDataUrls.forEach(photoUrl => {
+                    documentHTML += `<img src="${photoUrl}" alt="תמונה מהגן">`;
+                });
+                documentHTML += `
+                        </div>
+                    </div>
+                `;
+            }
+
+            documentHTML += `
+                    </div>
+                </div>
+                <div class="download-buttons">
+                    <button class="btn-download pdf" onclick="window.print(); return false;">
+                        📄 הדפסה ושמירה כ-PDF
+                    </button>
+                    <button class="btn-download doc" onclick="window.print(); return false;">
+                        🖨️ הדפסה
+                    </button>
+                </div>
+            `;
+
+            // Display document
+            const previewContainer = document.getElementById('documentPreview');
+            previewContainer.innerHTML = documentHTML;
+            previewContainer.classList.remove('hidden');
+
+            // Scroll to preview
+            setTimeout(function() {
+                previewContainer.scrollIntoView({ behavior: 'smooth' });
+            }, 100);
+            
+            console.log('=== Document generated successfully ===');
+        }
+
+        // Attach event to button - PREVENTING ALL DEFAULT BEHAVIORS
+        document.getElementById('generateBtn').onclick = function(e) {
+            if (e) {
+                e.preventDefault();
+                e.stopPropagation();
+                e.stopImmediatePropagation();
+            }
+            generateDocument();
+            return false;
+        };
+    </script>
+</body>
+</html>
